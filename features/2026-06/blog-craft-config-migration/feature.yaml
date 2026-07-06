@@ -1,0 +1,12 @@
+fr_schema: 1
+base: 67dff5ddcfa72a3cdafb38b38d3b614ce4276532
+heads:
+- 72f0913647a9de5eefd7e0f585493c75658a73d3
+formerly:
+  features:
+  - 2026-06-30--blog-craft--config-migration
+  spec: 2026-06-30--blog-craft--config-migration
+  plans:
+    blog-craft-foundation: 2026-06-30-blog-craft-foundation
+    blog-craft-harness-updater: 2026-06-30-blog-craft-harness-updater
+    blog-craft-modules: 2026-06-30-blog-craft-modules
