@@ -1,0 +1,10 @@
+fr_schema: 1
+base: 67dff5ddcfa72a3cdafb38b38d3b614ce4276532
+heads:
+- 72f0913647a9de5eefd7e0f585493c75658a73d3
+formerly:
+  features:
+  - 2026-07-03--series-index--page-derived-series-overviews
+  spec: 2026-07-03--series-index--page-derived-series-overviews
+  plans:
+    series-index-shortcode: 2026-07-03-series-index-shortcode
