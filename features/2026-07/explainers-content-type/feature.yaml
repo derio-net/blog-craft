@@ -1,0 +1,10 @@
+fr_schema: 1
+base: 705e1f896540ef19429fb5217b25e1a93c0648d6
+heads:
+- 00190266b922d33d2a284965c25432bf471beccb
+formerly:
+  features:
+  - 2026-07-14--explainers--content-type
+  spec: 2026-07-14--explainers--content-type
+  plans:
+    explainers-content-type: 2026-07-14-explainers-content-type
