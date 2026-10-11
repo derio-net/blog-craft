@@ -1,0 +1,9 @@
+fr_schema: 1
+base: 805e5bac0a64d2bfc290b568f278b025d23a9172
+heads:
+- 92c0d5fa107d888568b5f7fe80c75d767cccda31
+formerly:
+  features:
+  - debug-2026-10-10-bc-operator-content
+  debug:
+    bc-operator-content: 2026-10-10-bc-operator-content
