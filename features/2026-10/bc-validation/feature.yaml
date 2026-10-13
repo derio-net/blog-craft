@@ -1,0 +1,9 @@
+fr_schema: 1
+base: 3fedb84776190686b8f25215938a4f1603081115
+heads:
+- 2707ca14a4e74865a7103a734146787cbfe0d4a5
+formerly:
+  features:
+  - debug-2026-10-12-bc-validation
+  debug:
+    bc-validation: 2026-10-12-bc-validation
