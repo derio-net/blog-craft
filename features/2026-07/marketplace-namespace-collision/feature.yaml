@@ -1,0 +1,9 @@
+fr_schema: 1
+base: 0f85de8565187776fe8472dcb9d2879b1583cabf
+heads:
+- 6f7e8ccfb461018e364fdbf950092325b13824f1
+formerly:
+  features:
+  - debug-2026-07-23-marketplace-namespace-collision
+  debug:
+    marketplace-namespace-collision: 2026-07-23-marketplace-namespace-collision
