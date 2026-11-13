@@ -1,0 +1,20 @@
+fr_schema: 1
+branch: feat/ste-writing-standard
+base: 358f38624474b5606debdf6419adda057d203cd4
+heads:
+- 3b0c7d0851f3512bc6bc413af5b5652cf79bd502
+formerly:
+  features:
+  - feat__ste-writing-standard
+  - 2026-11-13-ste-writing-standard
+  spec: 2026-11-13-ste-writing-standard
+  plans:
+    writing-standards: 2026-11-13-writing-standards
+  runs:
+    ste-writing-standard: 2026-11-13-feat-ste-writing-standard
+  acceptance_merged: 7ed215c44e58526e1e02b08617f6347ebfb5b0e7
+  merge_records:
+  - base: e744997edd4580851e772d5bac14f9e0da154fe6
+    heads:
+    - 7ed215c44e58526e1e02b08617f6347ebfb5b0e7
+    merged: 7ed215c44e58526e1e02b08617f6347ebfb5b0e7
