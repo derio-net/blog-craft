@@ -1,0 +1,11 @@
+fr_schema: 1
+base: e744997edd4580851e772d5bac14f9e0da154fe6
+heads:
+- 7ed215c44e58526e1e02b08617f6347ebfb5b0e7
+formerly:
+  features:
+  - 2026-07-26-abbreviation-glossary
+  spec: 2026-07-26-abbreviation-glossary
+  plans:
+    abbreviation-glossary: 2026-07-26-abbreviation-glossary
+    glossary-panel-placement: 2026-07-26-glossary-panel-placement
