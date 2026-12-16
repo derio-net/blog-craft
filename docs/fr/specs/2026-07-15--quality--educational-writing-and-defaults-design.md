@@ -1,3 +1,6 @@
+---
+fr_schema: 3
+---
 # Educational-writing methodology, quality gate, and better defaults
 
 **Status:** Retrospective (implemented directly on branch

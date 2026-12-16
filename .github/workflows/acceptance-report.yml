@@ -36,7 +36,7 @@ jobs:
           fetch-depth: 0
       - uses: astral-sh/setup-uv@v5
       - name: Install fr
-        run: uv tool install "git+https://github.com/derio-net/super-fr@main#subdirectory=packages/fr"
+        run: uv tool install "git+https://github.com/derio-net/super-fr@4a2ea23e1e5151d3bd2a6cb192445ebf5c84fd4d#subdirectory=packages/fr"  # v9.4.1
       - name: Check matrix (gate — failing rows fail here)
         run: fr acceptance check
       - name: Write Actions summary (branch / PR / main)

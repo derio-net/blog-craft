@@ -1,3 +1,6 @@
+---
+fr_schema: 3
+---
 # Controlled versioning on merge + version-aware clients
 
 - **Issue:** derio-net/blog-craft#18
