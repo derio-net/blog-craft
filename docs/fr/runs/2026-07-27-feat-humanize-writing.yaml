@@ -1,4 +1,4 @@
-schema_version: 11
+schema_version: 13
 run: 2026-07-27-feat-humanize-writing
 workflow: fr-goal@1
 branch: feat/humanize-writing

@@ -1,3 +1,6 @@
+---
+fr_schema: 3
+---
 # Diagram quality gate — require a Mermaid diagram in how-to / tutorial posts
 
 - **Issue:** derio-net/blog-craft#25

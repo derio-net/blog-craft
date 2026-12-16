@@ -1,3 +1,6 @@
+---
+fr_schema: 3
+---
 # Humanize the writing pipeline — reader-arc discipline, AI-tells catalog, cold-reader editor
 
 **Date:** 2026-07-27 · **Branch:** `feat/humanize-writing` · **Status:** approved design

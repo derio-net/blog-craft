@@ -1,3 +1,6 @@
+---
+fr_schema: 3
+---
 # OpenCode Compatibility for blog-craft
 
 ## Goal

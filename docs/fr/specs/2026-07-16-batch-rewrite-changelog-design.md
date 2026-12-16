@@ -1,3 +1,6 @@
+---
+fr_schema: 3
+---
 # Changelog pattern for batch educational rewrites
 
 - **Issue:** derio-net/blog-craft#28

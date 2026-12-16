@@ -1,3 +1,6 @@
+---
+fr_schema: 3
+---
 # Batch / campaign post-rewrite workflow + reproducible batch gate
 
 - **Issue:** derio-net/blog-craft#26

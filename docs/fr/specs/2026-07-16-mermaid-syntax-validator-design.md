@@ -1,3 +1,6 @@
+---
+fr_schema: 3
+---
 # Build-time Mermaid syntax validator
 
 - **Issue:** derio-net/blog-craft#27
