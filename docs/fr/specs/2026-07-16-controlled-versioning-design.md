@@ -1,5 +1,5 @@
 ---
-fr_schema: 4
+fr_schema: 3
 ---
 # Controlled versioning on merge + version-aware clients
 

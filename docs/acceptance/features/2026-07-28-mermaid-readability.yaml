@@ -72,6 +72,22 @@ rows:
       built site: 35 of 203 diagrams blocked at 1400px, widest 2394px, 0 render errors.
       203 not 182 because built-HTML extraction also catches shortcode-emitted quadrantCharts
       that no markdown scan sees.'
+  - id: mmd-3-host-honest
+    capability: Mermaid diagram gates
+    acceptance: Every width-gate verdict names the browser build and platform that measured
+      it, and a pass within the margin below the budget warns that another host can
+      fail it
+    origin:
+    - spec:2026-07-28-mermaid-readability
+    levels:
+      unit:
+      - blog-craft:tests/unit/test_mermaid_layout_gate.py
+    status: ci
+    notes: '#75: frank measured one diagram at 1395px on macOS Chrome (OK) and 1414px
+      on ubuntu-latest (FAILED). Widths are text metrics, so they are host-dependent;
+      the gate now says so instead of hiding it. --margin (default 3%) warns, non-blocking,
+      for diagrams in [budget*(1-margin), budget]; the blocking budget is unchanged.
+      Pinning the measurement fonts is the longer-term fix and is not attempted here.'
   - id: mmd-4
     capability: Mermaid diagram gates
     acceptance: A disabled diagram gate reports that it is disabled and how many findings

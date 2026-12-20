@@ -1,5 +1,5 @@
 ---
-fr_schema: 4
+fr_schema: 3
 ---
 # Changelog pattern for batch educational rewrites
 

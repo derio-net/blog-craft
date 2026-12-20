@@ -1,5 +1,5 @@
 ---
-fr_schema: 4
+fr_schema: 3
 ---
 # Batch / campaign post-rewrite workflow + reproducible batch gate
 

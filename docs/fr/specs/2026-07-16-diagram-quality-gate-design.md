@@ -1,5 +1,5 @@
 ---
-fr_schema: 4
+fr_schema: 3
 ---
 # Diagram quality gate — require a Mermaid diagram in how-to / tutorial posts
 

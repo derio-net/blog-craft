@@ -10,6 +10,113 @@ matching `vX.Y.Z` tag on merge (#18).
 
 ## [Unreleased]
 
+## [0.23.0] - 2026-11-13
+
+### Added
+- **Writing standards: `ste`, `elements-of-style`, `plain-language`.**
+  `tools/validate_writing_standard.py` checks Markdown pages against a writing
+  standard, in a blog or standalone (`--default <standard>`, no blog config).
+  `ste` holds STE writing rules, based on ASD-STE100; `elements-of-style` follows
+  Strunk's 1918 edition (public domain) and fails only on always-needless phrases;
+  `plain-language` is based on the US Federal Plain Language Guidelines and fails
+  on a page average over 20 words and on "shall". Each page's standard comes from
+  its front matter, else its series default, else `--default`; severities, terms
+  and reasoned waivers adjust the checks. Twelve check kinds, the heuristic
+  ones shipped as warnings; `standards/README.md` documents the schema.
+- **`/apply-writing-standard` and the `fact-keeper` agent.** The skill rewrites
+  Markdown pages to a standard, language only, in batches of 3 to 5 in one session.
+  Each batch runs the checker with the new `--preserve-from HEAD`, which fails when
+  fenced code, inline code, link targets or prose numerals differ from the committed
+  page (an anchor updated to a renamed heading passes). `fact-keeper`, read-only, gets
+  only the original and the rewrite and marks each fact kept, changed, lost or added.
+- **Blog config keys for writing standards (config v7, no bump).** A series may
+  set `writing_standard: <name | none>`, and `quality.writing_standard` takes
+  `enabled`, `severities` (`<check>` or `<standard>.<check>`: fail | warn | off)
+  and `terms`. `validate_config.py` refuses an unknown standard or check;
+  `docs/CONFIG.md` §15 documents the keys, the resolution order and the waivers.
+- **Blog wiring.** `/blog-post` and `/post-rewrite` load the post's resolved
+  standard while drafting and run the checker in their gate step;
+  `scripts/batch-gate.sh` runs it after the educational gate; the shipped CI adds
+  a "Validate writing standard" step when `quality.writing_standard.enabled` is true.
+- **Materialized copies.** A blog gets the checker at
+  `scripts/validate_writing_standard.py` and the standards at
+  `scripts/writing-standards/`, byte-identical to the plugin's (mirror-tested).
+
+## [0.22.7] - 2026-10-12
+
+### Fixed
+- **`series[].key` must be a slug, unique, with at most one papers series
+  (#68).** `validate_config` only checked that `key` was present, but the key is
+  `content/docs/<key>/` and an unquoted word in the shipped CI's papers glob:
+  `key: ""` rendered `content/docs//*/index.md`, a key with a space split into
+  two shell words. Two `content_type: papers` entries were silent —
+  `scaffold-paper.sh` and `validate_papers` took the first, the CI template the
+  last. All three are now config errors, and the template takes the first
+  non-empty papers key, so an unvalidated config degrades to the default
+  instead of to `<no value>` (a bash redirection).
+- **The glossary never marks inside a hand-written `<pre class="mermaid">`
+  (#68).** The scanner excluded the `<pre>` tag but not its content, so diagram
+  source read as prose and a marker there broke the diagram exactly as one in a
+  `papers/landscape` body did. It is now an opaque region in the same seam, so
+  `validate_glossary` also names a marker already inside one. A plain `<pre>`
+  stays markable.
+
+### Added
+- **`features.glossary.opaque_body_shortcodes` (#68).** A blog that ships its
+  own renderer-source shortcode (Vega, PlantUML, a mermaid wrapper) lists it
+  here; its body is never marked and an existing marker in it fails CI. Merged
+  over the shipped list, which stays the floor. Optional; no schema bump.
+
+## [0.22.6] - 2026-10-12
+
+### Fixed
+- **`scaffold-paper.sh` honours `site_dir` (#79).** It rooted the paper bundle
+  at the config's directory and never read `site_dir`, so on a blog whose Hugo
+  site is a subdirectory (config at the repo root, `site_dir: blog`) the bundle
+  landed in a top-level `content/` that Hugo never sees — reported as success,
+  with a path that looked right. The bundle now lands at
+  `<site_dir>/content/docs/<papers-key>/NN-slug/`; the dossier is unchanged,
+  since `dossier_dir` is config-root-relative by contract. The printed bundle
+  path is the one actually written.
+
+## [0.22.5] - 2026-10-12
+
+### Fixed
+- **The mermaid syntax gate no longer flags edges to subgraphs (#74).** Rule R1
+  rejected any edge whose endpoint is a subgraph id as "dead on render". Mermaid
+  flowcharts accept those edges, and every form R1 rejected renders a sized
+  diagram in real mermaid 11.16.1. R1 is removed. On frank it was the source of
+  all 50 findings across 84 files, so a `GATE DISABLED … would report N
+  finding(s)` count from an older version may have been entirely R1; it is not
+  a backlog to clear. A browser test now renders each former-R1 form next to a
+  real syntax error.
+- **The mermaid width gate says which host measured it (#75).** Widths are text
+  metrics, so the same diagram measured 1395px on macOS Chrome (OK) and 1414px
+  on ubuntu-latest (FAILED). Every verdict now names the browser build and
+  OS it was measured on, and failures say that another host can differ.
+  A diagram within `--margin` percent under the budget (default 3) passes with a
+  non-blocking **NEAR BUDGET** warning, so a local pass with no warning predicts
+  a CI pass. The blocking budget is unchanged.
+
+## [0.22.4] - 2026-10-10
+
+### Fixed
+- **`tools/migrate_config.py` no longer rewrites the whole `.blog-craft.yaml`
+  (#73).** It round-tripped the operator-owned config through
+  `yaml.safe_load` -> `yaml.safe_dump(sort_keys=True)`, deleting every comment
+  (load-bearing warnings included) and alphabetising every key: a two-key
+  migration became a ~500-line diff. Migrations still run on a plain dict; the
+  result is rendered with ruamel.yaml and the operator's original lines are
+  spliced back for every key the migration left alone, so only migrated keys
+  change. On frank's config, v2 -> v7 now removes exactly the two lines the
+  ladder rewrites. **New dependency: `ruamel.yaml`** (pyproject, and the unit
+  venv in `tests/run-unit.sh`).
+- **`/update` no longer deletes operator rules from `.gitignore` (#83).** It
+  was classed `framework`, so every `--apply` replaced it and silently dropped
+  additions like `*.bak` and `.DS_Store`. It is now `merged` (3-way, like
+  `assets/css/**`): operator lines survive, new shipped lines are delivered,
+  and a genuine clash surfaces as a conflict that leaves the file untouched.
+
 ## [0.22.3] - 2026-09-23
 
 ### Fixed

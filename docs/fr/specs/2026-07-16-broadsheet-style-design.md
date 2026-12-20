@@ -1,5 +1,5 @@
 ---
-fr_schema: 4
+fr_schema: 3
 ---
 # Broadsheet editorial style + self-contained font embedding for /explainers
 

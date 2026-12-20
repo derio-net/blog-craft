@@ -1,5 +1,5 @@
 ---
-fr_schema: 4
+fr_schema: 3
 ---
 # Humanize the writing pipeline — reader-arc discipline, AI-tells catalog, cold-reader editor
 
@@ -150,8 +150,6 @@ untouched. Thresholds and per-check severity live in a new **`quality.lint`**
 block in `.blog-craft.yaml`, seeded via the existing `seed_config.py` pattern
 (defaults + explanatory comment) so consumer blogs adopt it without manual
 edits.
-
-## Testing
 
 ## Test Plan
 

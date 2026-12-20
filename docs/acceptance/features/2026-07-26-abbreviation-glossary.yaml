@@ -42,7 +42,7 @@ rows:
     - spec:2026-07-26-abbreviation-glossary
     levels:
       ui:
-      - blog-craft:docs/fr/implemented/plans/2026-07-26-abbreviation-glossary/08.yaml
+      - blog-craft:docs/superpowers/implemented/plans/2026-07-26-abbreviation-glossary/08.yaml
     status: unwired
     notes: 'Proven live once (2026-07-26) via browser-harness against Brave: click opens
       the panel with name + description, Esc closes, click-away closes, the trigger

@@ -1,6 +1,7 @@
 name: acceptance-report
 
-# The acceptance matrix (docs/acceptance/matrix.yaml) rendered + gated.
+# The acceptance matrix (per-feature fragments in docs/acceptance/features/,
+# folded by fr) rendered + gated.
 # - `failing` rows FAIL this workflow (by design — fix or re-classify).
 # - `skipped` / `not-implemented` rows surface as warning annotations; the
 #   backfill rule (.claude/rules/acceptance-matrix.md) owns their lifecycle.
@@ -31,10 +32,11 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
-          fetch-depth: 0 # check judges merged rows against the default branch's history
+          # fr resolves the default branch and folds fragments over git history.
+          fetch-depth: 0
       - uses: astral-sh/setup-uv@v5
       - name: Install fr
-        run: uv tool install "git+https://github.com/derio-net/super-fr@84cd97b917317e2b7738868fa4006a17c2c0976b#subdirectory=packages/fr"  # v10.1.1
+        run: uv tool install "git+https://github.com/derio-net/super-fr@4a2ea23e1e5151d3bd2a6cb192445ebf5c84fd4d#subdirectory=packages/fr"  # v9.4.1
       - name: Check matrix (gate — failing rows fail here)
         run: fr acceptance check
       - name: Write Actions summary (branch / PR / main)
