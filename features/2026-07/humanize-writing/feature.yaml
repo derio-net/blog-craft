@@ -1,0 +1,20 @@
+fr_schema: 1
+branch: feat/humanize-writing
+base: 7ed215c44e58526e1e02b08617f6347ebfb5b0e7
+heads:
+- 84b2b06f71efc495e1b16403bd1dbd9ffd32241d
+formerly:
+  features:
+  - feat__humanize-writing
+  - 2026-07-27-humanize-writing
+  spec: 2026-07-27-humanize-writing
+  plans:
+    humanize-writing: 2026-07-27-humanize-writing
+  runs:
+    humanize-writing: 2026-07-27-feat-humanize-writing
+  acceptance_merged: 84b2b06f71efc495e1b16403bd1dbd9ffd32241d
+  merge_records:
+  - base: 7ed215c44e58526e1e02b08617f6347ebfb5b0e7
+    heads:
+    - 84b2b06f71efc495e1b16403bd1dbd9ffd32241d
+    merged: 84b2b06f71efc495e1b16403bd1dbd9ffd32241d
