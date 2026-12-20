@@ -10,6 +10,15 @@ matching `vX.Y.Z` tag on merge (#18).
 
 ## [Unreleased]
 
+## [0.24.0] - 2026-12-20
+
+### Added
+- Declare intentional edits to framework files in `.blog-craft.overrides.yaml`.
+  `/update` validates the declarations and shows each declared path as a
+  `divergence`. It uses a three-way merge to preserve local edits and flags
+  conflicts for manual resolution. Undeclared files keep the existing
+  replacement behavior (#88).
+
 ## [0.23.0] - 2026-11-13
 
 ### Added

@@ -1,5 +1,5 @@
 ---
-fr_schema: 3
+fr_schema: 4
 ---
 # Humanize the writing pipeline — reader-arc discipline, AI-tells catalog, cold-reader editor
 

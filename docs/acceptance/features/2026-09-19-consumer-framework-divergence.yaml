@@ -1,0 +1,21 @@
+# Acceptance rows owned by one feature (spec 2026-11-04-repo-feature-settings R16).
+# The effective matrix is a fold over every fragment in this directory
+# (`fr acceptance status`); it is never stored. Write rows with
+# `fr acceptance add` / `set-status`, never by hand. Keep `rows:` before
+# `amendments:`.
+schema_version: 2
+feature: 2026-09-19-consumer-framework-divergence
+repo: derio-net/blog-craft
+rows:
+  - id: consumer-framework-divergence
+    capability: consumer-framework-divergence
+    acceptance: A consumer can declare an intentional framework-file divergence and
+      /update preserves it through a three-way merge
+    origin:
+    - spec:2026-09-19-consumer-framework-divergence
+    levels:
+      unit:
+      - blog-craft:tests/unit/test_update_flow.py
+    status: ci
+    notes: Automated unit coverage validates declarations before planning; phase 2 adds
+      end-to-end merge behavior coverage in the same test module.
