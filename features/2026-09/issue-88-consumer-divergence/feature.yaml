@@ -1,0 +1,20 @@
+fr_schema: 1
+branch: issue-88-consumer-divergence
+base: 7ed215c44e58526e1e02b08617f6347ebfb5b0e7
+heads:
+- 84b2b06f71efc495e1b16403bd1dbd9ffd32241d
+formerly:
+  features:
+  - issue-88-consumer-divergence
+  - 2026-09-19-consumer-framework-divergence
+  spec: 2026-09-19-consumer-framework-divergence
+  plans:
+    consumer-framework-divergence: 2026-09-19-consumer-framework-divergence
+  runs:
+    issue-88-consumer-divergence: 2026-09-19-issue-88-consumer-divergence
+  acceptance_merged: 84b2b06f71efc495e1b16403bd1dbd9ffd32241d
+  merge_records:
+  - base: 7ed215c44e58526e1e02b08617f6347ebfb5b0e7
+    heads:
+    - 84b2b06f71efc495e1b16403bd1dbd9ffd32241d
+    merged: 84b2b06f71efc495e1b16403bd1dbd9ffd32241d
