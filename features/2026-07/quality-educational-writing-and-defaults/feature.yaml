@@ -1,0 +1,10 @@
+fr_schema: 1
+base: 7ed215c44e58526e1e02b08617f6347ebfb5b0e7
+heads:
+- 84b2b06f71efc495e1b16403bd1dbd9ffd32241d
+formerly:
+  features:
+  - 2026-07-15--quality--educational-writing-and-defaults
+  spec: 2026-07-15--quality--educational-writing-and-defaults
+  plans:
+    educational-writing-quality: 2026-07-15-educational-writing-quality
