@@ -3,3 +3,4 @@ branch: fix/lowercase-sentence-boundaries
 base: 4c2da37e8bb2a0b078b733cb481216b8647efa2a
 heads:
 - a05b3935f96b4ed4918b18a601f05ee7ac437a0c
+- 6e49c4976990fb4c09461deab4b28f6bdf9ec245

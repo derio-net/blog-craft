@@ -3,7 +3,7 @@ run: 2026-12-lowercase-sentence-boundaries
 workflow: fr-debugging@2
 branch: fix/lowercase-sentence-boundaries
 started: '2026-12-29T17:13:40+00:00'
-cursor: review
+cursor: deliver
 steps:
   debug:
     state: done
@@ -61,8 +61,8 @@ steps:
         evidence:
           followup: e9ca3081a83a7ff5991a0cd3ea7fe4292a29fc89a2fe6a5f1c748fdb3242d387
   review:
-    state: running
-    at: '2026-12-29T17:16:49+00:00'
+    state: done
+    at: '2026-12-29T17:25:36+00:00'
     units:
       step/review:
         attempts:
@@ -111,7 +111,7 @@ steps:
             code_tree: 2bc608075de8f16cb0ecd58d4e33b53ec88d2d9102c3f05b46c89bd442851e73
             changes: []
             predecessor: 1e176d894191b9e858099ce66d2c8b798b4415fee6b2d593d08b23687f3adae2
-            revision: b42ead76bbc15f6ec519e071d8456c7247409300dc59ea321020b20ec867e994
+            revision: bc0a7365832feb5142caf9cf4cfab43d5bba44e4038f04f76f15c0235430f215
             transitions:
             - predecessor: de16b51ca2bef577f03c3e8d5464c04678bdbee6abea1b5fcb77959e496d6e5f
               event: fix-check
@@ -123,9 +123,25 @@ steps:
                 findings: d-r1
                 opened: '2026-12-29T17:22:23.470714+00:00'
                 session: 01a2c290-68b8-7316-ac04-51285c9e9e77
+            - predecessor: b42ead76bbc15f6ec519e071d8456c7247409300dc59ea321020b20ec867e994
+              event: fix-checked
+              results:
+                round: '1'
+                checker: SplitterReview
+                answers: d-r1=fixed
+            receipt: 37358fa6b5b2b114f5d6422091d23808e190b42074d1e5067e0624c614ae4fbe
+            results:
+              debug: 5ad1d8037526f002f394a908f3ab23e569b414eb349f335f5e18cc54cbfa9c6c
             journaled: 3
           harness: omp
           session: 01a2c290-68b8-7316-ac04-51285c9e9e77
+          returned: '2026-12-29T17:25:36+00:00'
+          outcome: done
+        evidence:
+          review: debug-review
+          reviewer: SplitterReview
+          findings: lower-start,d-r1,d-r2
+          fix_checks: 1:SplitterReview:a05b3935f96b..6e49c4976990
   deliver:
     state: pending
 execution:
