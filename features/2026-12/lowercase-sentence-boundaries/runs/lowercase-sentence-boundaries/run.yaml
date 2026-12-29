@@ -61,7 +61,61 @@ steps:
         evidence:
           followup: e9ca3081a83a7ff5991a0cd3ea7fe4292a29fc89a2fe6a5f1c748fdb3242d387
   review:
-    state: pending
+    state: running
+    at: '2026-12-29T17:16:49+00:00'
+    units:
+      step/review:
+        attempts:
+        - dispatched: '2026-12-29T17:16:49+00:00'
+          ticket:
+            id: fda8665fda0744ed67465a3deb6baa64de1eb030af0c0fb731e89f1c81ad32e0
+            number: 1
+            contract: 452d73ab08f15dbf7c07afb5d0de35aee29a3849e4fde7a16fc8f0ea961a16bf
+            space: quiet
+            repo: 9c81afe8ace2b201ca18307b52592c680b47089630eb0c7f7fbcfa92482e392a
+            feature: 2026-12-lowercase-sentence-boundaries
+            station: reviewer
+            terms:
+              step: review
+              kind: agent
+              agent: null
+              tier: null
+              skills:
+              - superpowers:requesting-code-review
+              - superpowers:receiving-code-review
+              requires:
+              - git
+              - tests
+              - scm
+              gate: null
+              coordinator: null
+              prerequisites:
+              - debug
+              - followup
+              emits:
+              - journal:debug
+              evidence:
+              - review
+              - reviewer
+              - findings
+              executor: dispatch
+              station_defaulted: false
+            references:
+              debug: debug:2026-12-lowercase-sentence-boundaries--lowercase-sentence-boundaries
+              followup: followup:2026-12-lowercase-sentence-boundaries
+            effect: agent
+            inputs:
+              debug: ecabf024ca2289e460191b1ac961314b018af83da577a2ca09868b94cf6dab4e
+              followup: e9ca3081a83a7ff5991a0cd3ea7fe4292a29fc89a2fe6a5f1c748fdb3242d387
+            product_head: a05b3935f96b4ed4918b18a601f05ee7ac437a0c
+            code_tree: 2bc608075de8f16cb0ecd58d4e33b53ec88d2d9102c3f05b46c89bd442851e73
+            changes: []
+            predecessor: 1e176d894191b9e858099ce66d2c8b798b4415fee6b2d593d08b23687f3adae2
+            revision: de16b51ca2bef577f03c3e8d5464c04678bdbee6abea1b5fcb77959e496d6e5f
+            transitions: []
+            journaled: 3
+          harness: omp
+          session: 01a2c290-68b8-7316-ac04-51285c9e9e77
   deliver:
     state: pending
 execution:
