@@ -143,8 +143,10 @@ steps:
           findings: lower-start,d-r1,d-r2
           fix_checks: 1:SplitterReview:a05b3935f96b..6e49c4976990
   deliver:
-    state: running
-    at: '2026-12-29T17:25:44+00:00'
+    state: done
+    at: '2026-12-29T17:33:17+00:00'
+    emitted:
+      pr: https://github.com/derio-net/blog-craft/pull/112
     units:
       step/deliver:
         attempts:
@@ -198,8 +200,17 @@ steps:
               event: evidence
               results:
                 pr: https://github.com/derio-net/blog-craft/pull/112
+            receipt: 2d68b8ee318b3c9299037d18e872e2ce75b58fc397798ee75bc79c9fd8c38cc0
+            results: {}
           harness: omp
           session: 01a2c290-68b8-7316-ac04-51285c9e9e77
+          returned: '2026-12-29T17:33:05+00:00'
+          outcome: done
+        evidence:
+          tests: ci:6e49c4976990fb4c09461deab4b28f6bdf9ec245+4c2da37e8bb2a0b078b733cb481216b8647efa2a;proof=295ee95dd4b51915fd15f9e92bce1756c7030c5a.64102cf9dbb4bf01e9d782c23fbb1cb3706a6767d7d4050be230ba74590ed028;tree=6e7db8afcb7f617739515e0794a2fe13948c06033fa3dc568277dbddc839dde8
+          docs: none
+          tester-pre: none:e9ca3081a83a7ff5991a0cd3ea7fe4292a29fc89a2fe6a5f1c748fdb3242d387
+          settle: fix/fix:clean/green@6e49c4976990fb4c09461deab4b28f6bdf9ec245
 execution:
   workflow: d87b4c2071517d7f67fa79782bddbf00695b4498ed6afa4857d6f8b2071f3958
   schema_version: d4735e3a265e16eee03f59718b9b5d03019c07d8b6c51f90da3a666eec13ab35
