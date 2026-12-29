@@ -192,8 +192,12 @@ steps:
             code_tree: 6e7db8afcb7f617739515e0794a2fe13948c06033fa3dc568277dbddc839dde8
             changes: []
             predecessor: 0ed66974760888eefcf5d6c511876250c61e8ee90ba2282e80af053b04373218
-            revision: 65a02475549e388a68facf5127d18413c50ebb133d898353972c3031c3528600
-            transitions: []
+            revision: 788f23f4a2f11415fbbfd9c1285adbaad1975b1fbfb7c45ab89d87312d084553
+            transitions:
+            - predecessor: 65a02475549e388a68facf5127d18413c50ebb133d898353972c3031c3528600
+              event: evidence
+              results:
+                pr: https://github.com/derio-net/blog-craft/pull/112
           harness: omp
           session: 01a2c290-68b8-7316-ac04-51285c9e9e77
 execution:
@@ -243,3 +247,4 @@ execution:
   2.0.skills: 05cbd823eb45be748fe2f2c9a1ccf054fd419857893e16c62ce9675387e47408
   2.0.station: 7e6c779e88ca6c81e3c66dbffce42d804c8f90ed1a97ca2c0f11d40771f93e20
 fr_version: 11.11.0
+pr: https://github.com/derio-net/blog-craft/pull/112
