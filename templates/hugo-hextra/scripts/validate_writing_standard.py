@@ -152,9 +152,9 @@ CODE_TOKEN = ""
 ABBREVIATIONS = ("e.g.", "i.e.", "etc.", "vs.", "cf.", "approx.")
 
 # A sentence ends at . ! or ?, then optional closing emphasis / quote / bracket,
-# then whitespace, then something that can start a sentence.
+# then whitespace. A command or product name can start with a lowercase letter.
 _SENTENCE_END = re.compile(
-    r"[.!?][*_]*[\"')\]]*[*_]*\s+(?=[A-Z" + CODE_TOKEN + r"`(\[*_\"])"
+    r"[.!?][*_]*[\"')\]]*[*_]*\s+(?=[A-Za-z" + CODE_TOKEN + r"`(\[*_\"])"
 )
 _WORD = re.compile(r"[\w" + CODE_TOKEN + r"](?:[\w'\-" + CODE_TOKEN + r"]|\.(?=\w))*")
 _LIST_ITEM = re.compile(r"^(\s*)(?:([-*+])|(\d{1,9})[.)])\s+(.*)$")
@@ -314,7 +314,7 @@ def split_sentences(unit: Unit) -> list[Sentence]:
     begin = 0
     for m in _SENTENCE_END.finditer(text):
         before = text[begin:m.start() + 1]
-        last = before.split()[-1].lower().lstrip("(*_\"") if before.split() else ""
+        last = before.rsplit(None, 1)[-1].lower().lstrip("([*_\"'")
         if last in ABBREVIATIONS:
             continue
         out.append(_sentence(unit, text, begin, m.end()))

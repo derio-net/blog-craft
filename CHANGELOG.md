@@ -10,6 +10,12 @@ matching `vX.Y.Z` tag on merge (#18).
 
 ## [Unreleased]
 
+## [0.24.1] - 2026-12-29
+
+### Fixed
+- The writing checker now recognizes a new sentence that starts with a
+  lowercase name such as `fr`. It no longer counts both sentences as one.
+
 ## [0.24.0] - 2026-12-20
 
 ### Added
