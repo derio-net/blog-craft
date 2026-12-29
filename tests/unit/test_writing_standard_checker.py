@@ -105,9 +105,11 @@ def test_lowercase_command_can_start_a_sentence(stop):
     ]
 
 
-def test_lowercase_start_does_not_split_after_an_abbreviation():
-    assert _split("Use e.g. git status. git reports changes.\n") == [
-        "Use e.g. git status.", "git reports changes."
+@pytest.mark.parametrize("abbr", ["e.g.", "'e.g.'", "‘e.g.’", "[e.g.]"])
+def test_lowercase_start_does_not_split_after_an_abbreviation(abbr):
+    assert _split(f"The abbreviation {abbr} means for example. git reports changes.\n") == [
+        f"The abbreviation {abbr} means for example.".replace("‘", "'").replace("’", "'"),
+        "git reports changes."
     ]
 
 

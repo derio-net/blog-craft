@@ -314,7 +314,7 @@ def split_sentences(unit: Unit) -> list[Sentence]:
     begin = 0
     for m in _SENTENCE_END.finditer(text):
         before = text[begin:m.start() + 1]
-        last = before.split()[-1].lower().lstrip("(*_\"") if before.split() else ""
+        last = before.rsplit(None, 1)[-1].lower().lstrip("([*_\"'")
         if last in ABBREVIATIONS:
             continue
         out.append(_sentence(unit, text, begin, m.end()))
