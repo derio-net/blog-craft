@@ -143,7 +143,59 @@ steps:
           findings: lower-start,d-r1,d-r2
           fix_checks: 1:SplitterReview:a05b3935f96b..6e49c4976990
   deliver:
-    state: pending
+    state: running
+    at: '2026-12-29T17:25:44+00:00'
+    units:
+      step/deliver:
+        attempts:
+        - dispatched: '2026-12-29T17:25:44+00:00'
+          ticket:
+            id: d48d8a04f5721e9f56ef8c3293f7c8f89b8f46bc1a56595f31673a02a21becd5
+            number: 1
+            contract: 452d73ab08f15dbf7c07afb5d0de35aee29a3849e4fde7a16fc8f0ea961a16bf
+            space: quiet
+            repo: 9c81afe8ace2b201ca18307b52592c680b47089630eb0c7f7fbcfa92482e392a
+            feature: 2026-12-lowercase-sentence-boundaries
+            station: developer
+            terms:
+              step: deliver
+              kind: agent
+              agent: null
+              tier: null
+              skills:
+              - superpowers:verification-before-completion
+              requires:
+              - git
+              - tests
+              - scm
+              gate: null
+              coordinator: null
+              prerequisites:
+              - debug
+              - followup
+              emits:
+              - pr
+              evidence:
+              - tests
+              - docs
+              - settle
+              executor: driver
+              station_defaulted: false
+            references:
+              debug: debug:2026-12-lowercase-sentence-boundaries--lowercase-sentence-boundaries
+              followup: followup:2026-12-lowercase-sentence-boundaries
+            effect: agent
+            inputs:
+              debug: 5ad1d8037526f002f394a908f3ab23e569b414eb349f335f5e18cc54cbfa9c6c
+              followup: e9ca3081a83a7ff5991a0cd3ea7fe4292a29fc89a2fe6a5f1c748fdb3242d387
+            product_head: 6e49c4976990fb4c09461deab4b28f6bdf9ec245
+            code_tree: 6e7db8afcb7f617739515e0794a2fe13948c06033fa3dc568277dbddc839dde8
+            changes: []
+            predecessor: 0ed66974760888eefcf5d6c511876250c61e8ee90ba2282e80af053b04373218
+            revision: 65a02475549e388a68facf5127d18413c50ebb133d898353972c3031c3528600
+            transitions: []
+          harness: omp
+          session: 01a2c290-68b8-7316-ac04-51285c9e9e77
 execution:
   workflow: d87b4c2071517d7f67fa79782bddbf00695b4498ed6afa4857d6f8b2071f3958
   schema_version: d4735e3a265e16eee03f59718b9b5d03019c07d8b6c51f90da3a666eec13ab35
