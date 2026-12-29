@@ -98,6 +98,19 @@ def test_bold_question_and_its_answer_are_two_sentences():
     assert _split("**Why?** Because it works.\n") == ["**Why?**", "Because it works."]
 
 
+@pytest.mark.parametrize("stop", [".", "?", "!"])
+def test_lowercase_command_can_start_a_sentence(stop):
+    assert _split(f"The job ends{stop} fr saves the result.\n") == [
+        f"The job ends{stop}", "fr saves the result."
+    ]
+
+
+def test_lowercase_start_does_not_split_after_an_abbreviation():
+    assert _split("Use e.g. git status. git reports changes.\n") == [
+        "Use e.g. git status.", "git reports changes."
+    ]
+
+
 def test_closing_quote_after_period_still_ends():
     assert len(_split("It ends here.” Next one starts.\n")) == 2
 
