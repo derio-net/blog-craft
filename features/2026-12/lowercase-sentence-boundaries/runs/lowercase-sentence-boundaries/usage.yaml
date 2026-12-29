@@ -1,0 +1,12 @@
+schema_version: 2
+run: 2026-12-lowercase-sentence-boundaries
+captures:
+- host: h-192c6cc0
+  harness: omp
+  mode: devcontainer
+  captured_at: '2026-12-29T17:16:41+00:00'
+  at:
+  - resolve:debug
+  sessions:
+  - session: 01a2c290-68b8-7316-ac04-51285c9e9e77
+    unavailable: reader failed

@@ -1,0 +1,2 @@
+schema_version: 1
+none: Automated checks cover the parser change. No manual rollout or environment checks.

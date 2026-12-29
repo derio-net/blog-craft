@@ -3,11 +3,13 @@ run: 2026-12-lowercase-sentence-boundaries
 workflow: fr-debugging@2
 branch: fix/lowercase-sentence-boundaries
 started: '2026-12-29T17:13:40+00:00'
-cursor: debug
+cursor: review
 steps:
   debug:
-    state: running
-    at: '2026-12-29T17:13:42+00:00'
+    state: done
+    at: '2026-12-29T17:16:41+00:00'
+    emitted:
+      debug: debug/lowercase-sentence-boundaries.md
     units:
       step/debug:
         attempts:
@@ -50,8 +52,14 @@ steps:
             predecessor: c930355f00620b64474bf265d9b5e87ac36d65f03acfae646741a7edd8edabc3
             revision: 90e4662a8b3d992489bc4398cd8ba955b0fff1377f522d48c4786c8e672d9d08
             transitions: []
+            receipt: 38176090f44f3ac22d9a471ddf5d0d692cbb7dba7c6ec6f42b20f397536064a6
+            results: {}
           harness: omp
           session: 01a2c290-68b8-7316-ac04-51285c9e9e77
+          returned: '2026-12-29T17:16:41+00:00'
+          outcome: done
+        evidence:
+          followup: e9ca3081a83a7ff5991a0cd3ea7fe4292a29fc89a2fe6a5f1c748fdb3242d387
   review:
     state: pending
   deliver:
