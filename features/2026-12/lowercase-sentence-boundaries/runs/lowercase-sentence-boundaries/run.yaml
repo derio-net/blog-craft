@@ -6,7 +6,52 @@ started: '2026-12-29T17:13:40+00:00'
 cursor: debug
 steps:
   debug:
-    state: pending
+    state: running
+    at: '2026-12-29T17:13:42+00:00'
+    units:
+      step/debug:
+        attempts:
+        - dispatched: '2026-12-29T17:13:42+00:00'
+          ticket:
+            id: 2e5d59b08be584d77a55eabd532f9fd8718f61289264086c0a31717ee1b0af04
+            number: 1
+            contract: 452d73ab08f15dbf7c07afb5d0de35aee29a3849e4fde7a16fc8f0ea961a16bf
+            space: quiet
+            repo: 9c81afe8ace2b201ca18307b52592c680b47089630eb0c7f7fbcfa92482e392a
+            feature: 2026-12-lowercase-sentence-boundaries
+            station: developer
+            terms:
+              step: debug
+              kind: agent
+              agent: null
+              tier: null
+              skills:
+              - super-fr:fr-debugging
+              requires:
+              - git
+              - tests
+              - scm
+              gate: null
+              coordinator: null
+              prerequisites: []
+              emits:
+              - debug
+              - journal:debug
+              - followup
+              evidence: []
+              executor: driver
+              station_defaulted: false
+            references: {}
+            effect: agent
+            inputs: {}
+            product_head: dbfbb4f52b35960d616d5e3c23bd518465a392e2
+            code_tree: 6b7dd41b067e7b0034792eade81501488a34e50e61df390e0c6d7fcf65921448
+            changes: []
+            predecessor: c930355f00620b64474bf265d9b5e87ac36d65f03acfae646741a7edd8edabc3
+            revision: 90e4662a8b3d992489bc4398cd8ba955b0fff1377f522d48c4786c8e672d9d08
+            transitions: []
+          harness: omp
+          session: 01a2c290-68b8-7316-ac04-51285c9e9e77
   review:
     state: pending
   deliver:
